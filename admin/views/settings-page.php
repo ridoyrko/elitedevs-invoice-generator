@@ -3,37 +3,42 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-// Get current settings
-$company_name = get_option('elitedevs_invoice_company_name', '');
-$company_address = get_option('elitedevs_invoice_company_address', '');
-$company_phone = get_option('elitedevs_invoice_company_phone', '');
-$company_email = get_option('elitedevs_invoice_company_email', '');
-$company_logo = get_option('elitedevs_invoice_company_logo', '');
-$auto_invoice_number = get_option('elitedevs_invoice_auto_invoice_number', 'yes');
-$invoice_prefix = get_option('elitedevs_invoice_invoice_prefix', 'INV-');
-$invoice_start_number = get_option('elitedevs_invoice_invoice_start_number', '1000');
-$current_invoice_number = get_option('elitedevs_invoice_current_invoice_number', '1000');
-$auto_add_date = get_option('elitedevs_invoice_auto_add_date', 'yes');
-$default_footer_text = get_option('elitedevs_invoice_default_footer_text', 'Thank you for your business!');
-$signature_image = get_option('elitedevs_invoice_signature_image', '');
-$currency_symbol = get_option('elitedevs_invoice_currency_symbol', '$');
-$currency_position = get_option('elitedevs_invoice_currency_position', 'before');
-$tax_enabled = get_option('elitedevs_invoice_tax_enabled', 'no');
-$tax_label = get_option('elitedevs_invoice_tax_label', 'Tax');
-$tax_rate = get_option('elitedevs_invoice_tax_rate', '0');
+use EliteDevs\InvoiceGenerator\Settings_Helper;
 
-// New styling options
-$invoice_bg_type = get_option('elitedevs_invoice_invoice_bg_type', 'color');
-$invoice_bg_color = get_option('elitedevs_invoice_invoice_bg_color', '#ffffff');
-$invoice_bg_image = get_option('elitedevs_invoice_invoice_bg_image', '');
-$logo_width = get_option('elitedevs_invoice_logo_width', '200');
-$signature_width = get_option('elitedevs_invoice_signature_width', '200');
-$primary_color = get_option('elitedevs_invoice_primary_color', '#6366f1');
-$accent_color = get_option('elitedevs_invoice_accent_color', '#8b5cf6');
-$heading_font_size = get_option('elitedevs_invoice_heading_font_size', '24');
-$body_font_size = get_option('elitedevs_invoice_body_font_size', '14');
-$heading_color = get_option('elitedevs_invoice_heading_color', '#1f2937');
-$body_color = get_option('elitedevs_invoice_body_color', '#6b7280');
+// Get current settings from single array
+$company_name = Settings_Helper::get('company_name');
+$company_address = Settings_Helper::get('company_address');
+$company_phone = Settings_Helper::get('company_phone');
+$company_email = Settings_Helper::get('company_email');
+$company_logo = Settings_Helper::get('company_logo');
+$auto_invoice_number = Settings_Helper::get('auto_invoice_number', 'yes');
+$invoice_prefix = Settings_Helper::get('invoice_prefix', 'INV-');
+$invoice_start_number = Settings_Helper::get('invoice_start_number', '1000');
+$current_invoice_number = Settings_Helper::get('current_invoice_number', '1000');
+$auto_add_date = Settings_Helper::get('auto_add_date', 'yes');
+$default_footer_text = Settings_Helper::get('default_footer_text', 'Thank you for your business!');
+$signature_image = Settings_Helper::get('signature_image');
+$currency_symbol = Settings_Helper::get('currency_symbol', '$');
+$currency_position = Settings_Helper::get('currency_position', 'before');
+$tax_enabled = Settings_Helper::get('tax_enabled', 'no');
+$tax_label = Settings_Helper::get('tax_label', 'Tax');
+$tax_rate = Settings_Helper::get('tax_rate', '0');
+
+// Styling options
+$invoice_bg_type = Settings_Helper::get('invoice_bg_type', 'color');
+$invoice_bg_color = Settings_Helper::get('invoice_bg_color', '#ffffff');
+$invoice_bg_image = Settings_Helper::get('invoice_bg_image');
+$logo_width = Settings_Helper::get('logo_width', '200');
+$signature_width = Settings_Helper::get('signature_width', '200');
+$primary_color = Settings_Helper::get('primary_color', '#6366f1');
+$accent_color = Settings_Helper::get('accent_color', '#8b5cf6');
+$heading_font_size = Settings_Helper::get('heading_font_size', '24');
+$body_font_size = Settings_Helper::get('body_font_size', '14');
+$heading_color = Settings_Helper::get('heading_color', '#1f2937');
+$body_color = Settings_Helper::get('body_color', '#6b7280');
+
+// Advanced Settings
+$delete_data_on_uninstall = Settings_Helper::get('delete_data_on_uninstall', '0');
 ?>
 
 <div class="wrap elitedevs-invoice-settings">
@@ -56,6 +61,7 @@ $body_color = get_option('elitedevs_invoice_body_color', '#6b7280');
                 <a href="#branding" class="nav-tab"><?php _e('Branding', 'elitedevs-invoice-generator'); ?></a>
                 <a href="#invoice-styling" class="nav-tab"><?php _e('Invoice Styling', 'elitedevs-invoice-generator'); ?></a>
                 <a href="#currency-tax" class="nav-tab"><?php _e('Currency & Tax', 'elitedevs-invoice-generator'); ?></a>
+                <a href="#advanced" class="nav-tab"><?php _e('Advanced', 'elitedevs-invoice-generator'); ?></a>
             </nav>
 
             <!-- Company Information Tab -->
@@ -489,6 +495,34 @@ $body_color = get_option('elitedevs_invoice_body_color', '#6b7280');
                                    max="100"
                                    step="0.01">
                             <p class="description"><?php _e('Tax percentage (e.g., 10 for 10%)', 'elitedevs-invoice-generator'); ?></p>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Advanced Settings Tab -->
+            <div id="advanced" class="tab-content">
+                <h2><?php _e('Advanced Settings', 'elitedevs-invoice-generator'); ?></h2>
+                <table class="form-table">
+                    <tr>
+                        <th scope="row">
+                            <label for="delete_data_on_uninstall"><?php _e('Delete Data on Uninstall', 'elitedevs-invoice-generator'); ?></label>
+                        </th>
+                        <td>
+                            <label>
+                                <input type="checkbox"
+                                       id="delete_data_on_uninstall"
+                                       name="elitedevs_invoice_delete_data_on_uninstall"
+                                       value="1"
+                                       <?php checked($delete_data_on_uninstall, '1'); ?>>
+                                <?php _e('Delete all plugin data when uninstalling', 'elitedevs-invoice-generator'); ?>
+                            </label>
+                            <p class="description" style="color: #d63638; font-weight: 500;">
+                                <?php _e('⚠️ Warning: This will permanently delete all invoices, settings, and plugin data when you uninstall the plugin. This action cannot be undone!', 'elitedevs-invoice-generator'); ?>
+                            </p>
+                            <p class="description">
+                                <?php _e('If unchecked, your data will be preserved even after uninstalling the plugin. You can reinstall later and your data will still be there.', 'elitedevs-invoice-generator'); ?>
+                            </p>
                         </td>
                     </tr>
                 </table>

@@ -36,6 +36,22 @@ jQuery(document).ready(function ($) {
         });
     }
 
+    // Make date inputs open calendar on click anywhere
+    $('input[type="date"]').on("click", function () {
+        // For browsers that support showPicker
+        if (this.showPicker) {
+            try {
+                this.showPicker();
+            } catch (error) {
+                // Fallback: just focus the input
+                this.focus();
+            }
+        } else {
+            // Fallback for browsers without showPicker
+            this.focus();
+        }
+    });
+
     // Format currency
     function formatCurrency(amount) {
         var formatted = parseFloat(amount).toFixed(2);

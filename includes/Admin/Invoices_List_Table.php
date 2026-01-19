@@ -2,6 +2,7 @@
 namespace EliteDevs\InvoiceGenerator\Admin;
 
 use EliteDevs\InvoiceGenerator\Invoice_Manager;
+use EliteDevs\InvoiceGenerator\Settings_Helper;
 
 if (!class_exists('WP_List_Table')) {
     require_once(ABSPATH . 'wp-admin/includes/class-wp-list-table.php');
@@ -342,8 +343,8 @@ class Invoices_List_Table extends \WP_List_Table
      */
     public function column_total_amount($item)
     {
-        $currency_symbol = get_option('elitedevs_invoice_currency_symbol', '$');
-        $currency_position = get_option('elitedevs_invoice_currency_position', 'before');
+        $currency_symbol = Settings_Helper::get('currency_symbol', '$');
+        $currency_position = Settings_Helper::get('currency_position', 'before');
 
         $formatted = number_format($item->total_amount, 2);
 

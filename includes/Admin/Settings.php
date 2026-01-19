@@ -1,6 +1,8 @@
 <?php
 namespace EliteDevs\InvoiceGenerator\Admin;
 
+use EliteDevs\InvoiceGenerator\Settings_Helper;
+
 class Settings
 {
     public function __construct()
@@ -11,41 +13,8 @@ class Settings
 
     public function register_settings()
     {
-        $settings = [
-            'company_name',
-            'company_address',
-            'company_phone',
-            'company_email',
-            'company_logo',
-            'auto_invoice_number',
-            'invoice_prefix',
-            'invoice_start_number',
-            'current_invoice_number',
-            'auto_add_date',
-            'default_footer_text',
-            'signature_image',
-            'currency_symbol',
-            'currency_position',
-            'tax_enabled',
-            'tax_label',
-            'tax_rate',
-            // New styling options
-            'invoice_bg_type',
-            'invoice_bg_color',
-            'invoice_bg_image',
-            'logo_width',
-            'signature_width',
-            'primary_color',
-            'accent_color',
-            'heading_font_size',
-            'body_font_size',
-            'heading_color',
-            'body_color',
-        ];
-
-        foreach ($settings as $setting) {
-            register_setting('elitedevs_invoice_settings', 'elitedevs_invoice_' . $setting);
-        }
+        // Register the single array option
+        register_setting('elitedevs_invoice_settings', Settings_Helper::OPTION_NAME);
     }
 
     public function save_settings()
@@ -62,8 +31,8 @@ class Settings
         // Fields that should use esc_url_raw (URLs)
         $url_fields = ['company_logo', 'signature_image', 'invoice_bg_image'];
 
-        // All settings
-        $settings = [
+        // All settings keys
+        $settings_keys = [
             'company_name',
             'company_address',
             'company_phone',
@@ -81,7 +50,6 @@ class Settings
             'tax_enabled',
             'tax_label',
             'tax_rate',
-            // New styling options
             'invoice_bg_type',
             'invoice_bg_color',
             'invoice_bg_image',
@@ -93,25 +61,32 @@ class Settings
             'body_font_size',
             'heading_color',
             'body_color',
+            'delete_data_on_uninstall',
         ];
 
-        foreach ($settings as $setting) {
-            $key = 'elitedevs_invoice_' . $setting;
-            if (isset($_POST[$key])) {
-                $value = $_POST[$key];
+        $new_settings = [];
+
+        foreach ($settings_keys as $key) {
+            $post_key = 'elitedevs_invoice_' . $key;
+
+            if (isset($_POST[$post_key])) {
+                $value = $_POST[$post_key];
 
                 // Apply appropriate sanitization
-                if (in_array($setting, $textarea_fields)) {
+                if (in_array($key, $textarea_fields)) {
                     $value = sanitize_textarea_field($value);
-                } elseif (in_array($setting, $url_fields)) {
+                } elseif (in_array($key, $url_fields)) {
                     $value = esc_url_raw($value);
                 } else {
                     $value = sanitize_text_field($value);
                 }
 
-                update_option($key, $value);
+                $new_settings[$key] = $value;
             }
         }
+
+        // Update all settings at once
+        Settings_Helper::update_multiple($new_settings);
 
         wp_redirect(add_query_arg('settings-updated', 'true', wp_get_referer()));
         exit;

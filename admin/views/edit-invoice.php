@@ -8,6 +8,7 @@ if (!defined('ABSPATH')) {
 }
 
 use EliteDevs\InvoiceGenerator\Invoice_Manager;
+use EliteDevs\InvoiceGenerator\Settings_Helper;
 
 $invoice_id = isset($_GET['invoice_id']) ? intval($_GET['invoice_id']) : 0;
 
@@ -62,10 +63,10 @@ if (isset($_POST['update_invoice']) && wp_verify_nonce($_POST['_wpnonce'], 'upda
 }
 
 // Get currency settings
-$currency_symbol = get_option('elitedevs_invoice_currency_symbol', '$');
-$currency_position = get_option('elitedevs_invoice_currency_position', 'before');
-$tax_enabled = get_option('elitedevs_invoice_tax_enabled', 'no');
-$tax_rate = get_option('elitedevs_invoice_tax_rate', '0');
+$currency_symbol = Settings_Helper::get('currency_symbol', '$');
+$currency_position = Settings_Helper::get('currency_position', 'before');
+$tax_enabled = Settings_Helper::get('tax_enabled', 'no');
+$tax_rate = Settings_Helper::get('tax_rate', '0');
 ?>
 
 <div class="wrap">

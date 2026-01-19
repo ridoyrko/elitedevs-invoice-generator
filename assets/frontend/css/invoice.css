@@ -132,6 +132,25 @@
     background: var(--bg-white);
 }
 
+/* Make date inputs fully clickable */
+.form-group input[type="date"] {
+    cursor: pointer;
+    position: relative;
+}
+
+/* Ensure the calendar icon is visible and clickable */
+.form-group input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 1;
+    padding: 8px;
+    margin-left: 8px;
+}
+
+/* Firefox date input */
+.form-group input[type="date"]::-moz-calendar-picker-indicator {
+    cursor: pointer;
+}
+
 .form-group input:focus,
 .form-group textarea:focus {
     outline: none;

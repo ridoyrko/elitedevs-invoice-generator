@@ -1,6 +1,8 @@
 <?php
 namespace EliteDevs\InvoiceGenerator\Admin;
 
+use EliteDevs\InvoiceGenerator\Settings_Helper;
+
 class AdminMenu
 {
     public function __construct()
@@ -172,18 +174,18 @@ class AdminMenu
         ];
 
         $company_data = [
-            'company_name' => get_option('elitedevs_invoice_company_name', ''),
-            'company_address' => get_option('elitedevs_invoice_company_address', ''),
-            'company_phone' => get_option('elitedevs_invoice_company_phone', ''),
-            'company_email' => get_option('elitedevs_invoice_company_email', ''),
-            'company_logo' => get_option('elitedevs_invoice_company_logo', ''),
-            'signature_image' => get_option('elitedevs_invoice_signature_image', ''),
-            'footer_text' => get_option('elitedevs_invoice_default_footer_text', ''),
-            'currency_symbol' => get_option('elitedevs_invoice_currency_symbol', '$'),
-            'currency_position' => get_option('elitedevs_invoice_currency_position', 'before'),
-            'tax_enabled' => get_option('elitedevs_invoice_tax_enabled', 'no'),
-            'tax_label' => get_option('elitedevs_invoice_tax_label', 'Tax'),
-            'tax_rate' => get_option('elitedevs_invoice_tax_rate', '0'),
+            'company_name' => Settings_Helper::get('company_name'),
+            'company_address' => Settings_Helper::get('company_address'),
+            'company_phone' => Settings_Helper::get('company_phone'),
+            'company_email' => Settings_Helper::get('company_email'),
+            'company_logo' => Settings_Helper::get('company_logo'),
+            'signature_image' => Settings_Helper::get('signature_image'),
+            'footer_text' => Settings_Helper::get('default_footer_text'),
+            'currency_symbol' => Settings_Helper::get('currency_symbol', '$'),
+            'currency_position' => Settings_Helper::get('currency_position', 'before'),
+            'tax_enabled' => Settings_Helper::get('tax_enabled', 'no'),
+            'tax_label' => Settings_Helper::get('tax_label', 'Tax'),
+            'tax_rate' => Settings_Helper::get('tax_rate', '0'),
         ];
 
         $calculations = [
