@@ -1,6 +1,8 @@
 <?php
 namespace EliteDevs\InvoiceGenerator;
 
+use EliteDevs\InvoiceGenerator\Settings_Helper;
+
 if (!defined('ABSPATH')) {
     exit;
 }
@@ -49,8 +51,8 @@ class PDF_Generator
         $invoice_html = $this->generate_html();
 
         // Get styling options
-        $accent_color = get_option('elitedevs_invoice_accent_color', '#8b5cf6');
-        $primary_color = get_option('elitedevs_invoice_primary_color', '#6366f1');
+        $accent_color = Settings_Helper::get('accent_color', '#8b5cf6');
+        $primary_color = Settings_Helper::get('primary_color', '#6366f1');
 
         $html = '<!DOCTYPE html>
 <html>
@@ -131,14 +133,14 @@ class PDF_Generator
     private function generate_html()
     {
         // Get styling options
-        $primary_color = get_option('elitedevs_invoice_primary_color', '#6366f1');
-        $accent_color = get_option('elitedevs_invoice_accent_color', '#8b5cf6');
-        $heading_color = get_option('elitedevs_invoice_heading_color', '#1f2937');
-        $body_color = get_option('elitedevs_invoice_body_color', '#6b7280');
-        $heading_font_size = get_option('elitedevs_invoice_heading_font_size', '24');
-        $body_font_size = get_option('elitedevs_invoice_body_font_size', '14');
-        $logo_width = get_option('elitedevs_invoice_logo_width', '200px');
-        $signature_width = get_option('elitedevs_invoice_signature_width', '200px');
+        $primary_color = Settings_Helper::get('primary_color', '#6366f1');
+        $accent_color = Settings_Helper::get('accent_color', '#8b5cf6');
+        $heading_color = Settings_Helper::get('heading_color', '#1f2937');
+        $body_color = Settings_Helper::get('body_color', '#6b7280');
+        $heading_font_size = Settings_Helper::get('heading_font_size', '24');
+        $body_font_size = Settings_Helper::get('body_font_size', '14');
+        $logo_width = Settings_Helper::get('logo_width', '200px');
+        $signature_width = Settings_Helper::get('signature_width', '200px');
 
         // Currency formatting
         $currency_symbol = $this->company_data['currency_symbol'];

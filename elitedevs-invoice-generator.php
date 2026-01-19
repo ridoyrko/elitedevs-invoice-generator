@@ -3,7 +3,7 @@
  * Plugin Name: EliteDevs Invoice Generator
  * Plugin URI: https://elitedevsintl.com
  * Description: A professional invoice generator plugin with customizable templates and PDF export functionality.
- * Version: 1.0.0
+ * Version: 2.0.4
  * Author: Ibrahim Hossain
  * Author URI: https://elitedevsintl.com
  * License: GPL v2 or later
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) {
 }
 
 // Define plugin constants
-define('ELITEDEVS_INVOICE_VERSION', '2.0.3');
+define('ELITEDEVS_INVOICE_VERSION', '2.0.4');
 define('ELITEDEVS_INVOICE_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('ELITEDEVS_INVOICE_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('ELITEDEVS_INVOICE_PLUGIN_BASENAME', plugin_basename(__FILE__));

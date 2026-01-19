@@ -1,6 +1,8 @@
 <?php
 namespace EliteDevs\InvoiceGenerator\Frontend;
 
+use EliteDevs\InvoiceGenerator\Settings_Helper;
+
 class InvoiceForm
 {
     public function __construct()
@@ -74,18 +76,18 @@ class InvoiceForm
 
         // Get company settings
         $company_data = [
-            'company_name' => get_option('elitedevs_invoice_company_name', ''),
-            'company_address' => get_option('elitedevs_invoice_company_address', ''),
-            'company_phone' => get_option('elitedevs_invoice_company_phone', ''),
-            'company_email' => get_option('elitedevs_invoice_company_email', ''),
-            'company_logo' => get_option('elitedevs_invoice_company_logo', ''),
-            'signature_image' => get_option('elitedevs_invoice_signature_image', ''),
-            'footer_text' => get_option('elitedevs_invoice_default_footer_text', ''),
-            'currency_symbol' => get_option('elitedevs_invoice_currency_symbol', '$'),
-            'currency_position' => get_option('elitedevs_invoice_currency_position', 'before'),
-            'tax_enabled' => get_option('elitedevs_invoice_tax_enabled', 'no'),
-            'tax_label' => get_option('elitedevs_invoice_tax_label', 'Tax'),
-            'tax_rate' => get_option('elitedevs_invoice_tax_rate', '0'),
+            'company_name' => Settings_Helper::get('company_name'),
+            'company_address' => Settings_Helper::get('company_address'),
+            'company_phone' => Settings_Helper::get('company_phone'),
+            'company_email' => Settings_Helper::get('company_email'),
+            'company_logo' => Settings_Helper::get('company_logo'),
+            'signature_image' => Settings_Helper::get('signature_image'),
+            'footer_text' => Settings_Helper::get('default_footer_text'),
+            'currency_symbol' => Settings_Helper::get('currency_symbol', '$'),
+            'currency_position' => Settings_Helper::get('currency_position', 'before'),
+            'tax_enabled' => Settings_Helper::get('tax_enabled', 'no'),
+            'tax_label' => Settings_Helper::get('tax_label', 'Tax'),
+            'tax_rate' => Settings_Helper::get('tax_rate', '0'),
         ];
 
         // Generate invoice number
@@ -119,14 +121,14 @@ class InvoiceForm
 
     private function generate_invoice_number()
     {
-        $auto_generate = get_option('elitedevs_invoice_auto_invoice_number', 'yes');
+        $auto_generate = Settings_Helper::get('auto_invoice_number', 'yes');
 
         if ($auto_generate === 'yes') {
-            $prefix = get_option('elitedevs_invoice_invoice_prefix', 'INV-');
-            $current = get_option('elitedevs_invoice_current_invoice_number', '1000');
+            $prefix = Settings_Helper::get('invoice_prefix', 'INV-');
+            $current = Settings_Helper::get('current_invoice_number', '1000');
 
             // Increment for next time
-            update_option('elitedevs_invoice_current_invoice_number', intval($current) + 1);
+            Settings_Helper::update('current_invoice_number', intval($current) + 1);
 
             return $prefix . $current;
         }
@@ -180,18 +182,18 @@ class InvoiceForm
 
         // Get company settings
         $company_data = [
-            'company_name' => get_option('elitedevs_invoice_company_name', ''),
-            'company_address' => get_option('elitedevs_invoice_company_address', ''),
-            'company_phone' => get_option('elitedevs_invoice_company_phone', ''),
-            'company_email' => get_option('elitedevs_invoice_company_email', ''),
-            'company_logo' => get_option('elitedevs_invoice_company_logo', ''),
-            'signature_image' => get_option('elitedevs_invoice_signature_image', ''),
-            'footer_text' => get_option('elitedevs_invoice_default_footer_text', ''),
-            'currency_symbol' => get_option('elitedevs_invoice_currency_symbol', '$'),
-            'currency_position' => get_option('elitedevs_invoice_currency_position', 'before'),
-            'tax_enabled' => get_option('elitedevs_invoice_tax_enabled', 'no'),
-            'tax_label' => get_option('elitedevs_invoice_tax_label', 'Tax'),
-            'tax_rate' => get_option('elitedevs_invoice_tax_rate', '0'),
+            'company_name' => Settings_Helper::get('company_name'),
+            'company_address' => Settings_Helper::get('company_address'),
+            'company_phone' => Settings_Helper::get('company_phone'),
+            'company_email' => Settings_Helper::get('company_email'),
+            'company_logo' => Settings_Helper::get('company_logo'),
+            'signature_image' => Settings_Helper::get('signature_image'),
+            'footer_text' => Settings_Helper::get('default_footer_text'),
+            'currency_symbol' => Settings_Helper::get('currency_symbol', '$'),
+            'currency_position' => Settings_Helper::get('currency_position', 'before'),
+            'tax_enabled' => Settings_Helper::get('tax_enabled', 'no'),
+            'tax_label' => Settings_Helper::get('tax_label', 'Tax'),
+            'tax_rate' => Settings_Helper::get('tax_rate', '0'),
         ];
 
         // Calculate totals
@@ -232,8 +234,8 @@ class InvoiceForm
         ];
 
         // Get company settings for tax calculation
-        $tax_enabled = get_option('elitedevs_invoice_tax_enabled', 'no');
-        $tax_rate = get_option('elitedevs_invoice_tax_rate', '0');
+        $tax_enabled = Settings_Helper::get('tax_enabled', 'no');
+        $tax_rate = Settings_Helper::get('tax_rate', '0');
 
         // Calculate totals
         $calculations = $this->calculate_totals($data['items'], $tax_enabled, $tax_rate);

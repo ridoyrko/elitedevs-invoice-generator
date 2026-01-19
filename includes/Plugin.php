@@ -118,10 +118,10 @@ class Plugin
         wp_localize_script('elitedevs-invoice-frontend', 'elitedevsInvoice', [
             'ajaxUrl' => admin_url('admin-ajax.php'),
             'nonce' => wp_create_nonce('elitedevs_invoice_nonce'),
-            'currencySymbol' => get_option('elitedevs_invoice_currency_symbol', '$'),
-            'currencyPosition' => get_option('elitedevs_invoice_currency_position', 'before'),
-            'taxEnabled' => get_option('elitedevs_invoice_tax_enabled', 'no'),
-            'taxRate' => get_option('elitedevs_invoice_tax_rate', '0'),
+            'currencySymbol' => Settings_Helper::get('currency_symbol', '$'),
+            'currencyPosition' => Settings_Helper::get('currency_position', 'before'),
+            'taxEnabled' => Settings_Helper::get('tax_enabled', 'no'),
+            'taxRate' => Settings_Helper::get('tax_rate', '0'),
         ]);
     }
 }

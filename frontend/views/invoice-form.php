@@ -2,6 +2,8 @@
 if (!defined('ABSPATH')) {
     exit;
 }
+
+use EliteDevs\InvoiceGenerator\Settings_Helper;
 ?>
 
 <div class="elitedevs-invoice-wrapper">
@@ -133,7 +135,7 @@ if (!defined('ABSPATH')) {
                                     <?php _e('Total', 'elitedevs-invoice-generator'); ?>
                                 </label>
                                 <div class="item-total-display">
-                                    <?php echo esc_html(get_option('elitedevs_invoice_currency_symbol', '$')); ?>0.00
+                                    <?php echo esc_html(Settings_Helper::get('currency_symbol', '$')); ?>0.00
                                 </div>
                             </div>
                         </div>
@@ -154,18 +156,18 @@ if (!defined('ABSPATH')) {
                             <?php _e('Subtotal:', 'elitedevs-invoice-generator'); ?>
                         </span>
                         <span class="summary-value" id="invoice-subtotal">
-                            <?php echo esc_html(get_option('elitedevs_invoice_currency_symbol', '$')); ?>0.00
+                            <?php echo esc_html(Settings_Helper::get('currency_symbol', '$')); ?>0.00
                         </span>
                     </div>
-                    <?php if (get_option('elitedevs_invoice_tax_enabled', 'no') === 'yes'): ?>
+                    <?php if (Settings_Helper::get('tax_enabled', 'no') === 'yes'): ?>
                         <div class="summary-row">
                             <span class="summary-label">
-                                <?php echo esc_html(get_option('elitedevs_invoice_tax_label', 'Tax')); ?>
+                                <?php echo esc_html(Settings_Helper::get('tax_label', 'Tax')); ?>
                                 (
-                                <?php echo esc_html(get_option('elitedevs_invoice_tax_rate', '0')); ?>%):
+                                <?php echo esc_html(Settings_Helper::get('tax_rate', '0')); ?>%):
                             </span>
                             <span class="summary-value" id="invoice-tax">
-                                <?php echo esc_html(get_option('elitedevs_invoice_currency_symbol', '$')); ?>0.00
+                                <?php echo esc_html(Settings_Helper::get('currency_symbol', '$')); ?>0.00
                             </span>
                         </div>
                     <?php endif; ?>
@@ -174,7 +176,7 @@ if (!defined('ABSPATH')) {
                             <?php _e('Total:', 'elitedevs-invoice-generator'); ?>
                         </span>
                         <span class="summary-value" id="invoice-total">
-                            <?php echo esc_html(get_option('elitedevs_invoice_currency_symbol', '$')); ?>0.00
+                            <?php echo esc_html(Settings_Helper::get('currency_symbol', '$')); ?>0.00
                         </span>
                     </div>
                 </div>

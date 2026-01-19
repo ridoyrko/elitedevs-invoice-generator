@@ -8,6 +8,8 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+use EliteDevs\InvoiceGenerator\Settings_Helper;
+
 // Helper function for currency formatting
 function pdf_format_currency($amount, $symbol, $position)
 {
@@ -16,9 +18,9 @@ function pdf_format_currency($amount, $symbol, $position)
 }
 
 // Get background settings
-$invoice_bg_type = get_option('elitedevs_invoice_invoice_bg_type', 'color');
-$invoice_bg_color = get_option('elitedevs_invoice_invoice_bg_color', '#ffffff');
-$invoice_bg_image = get_option('elitedevs_invoice_invoice_bg_image', '');
+$invoice_bg_type = Settings_Helper::get('invoice_bg_type', 'color');
+$invoice_bg_color = Settings_Helper::get('invoice_bg_color', '#ffffff');
+$invoice_bg_image = Settings_Helper::get('invoice_bg_image');
 ?>
 <style>
     * {

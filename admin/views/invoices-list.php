@@ -9,6 +9,7 @@ if (!defined('ABSPATH')) {
 
 use EliteDevs\InvoiceGenerator\Admin\Invoices_List_Table;
 use EliteDevs\InvoiceGenerator\Invoice_Manager;
+use EliteDevs\InvoiceGenerator\Settings_Helper;
 
 // Create an instance of our list table
 $invoices_table = new Invoices_List_Table();
@@ -35,7 +36,7 @@ if ($admin_notice) {
     <h1 class="wp-heading-inline">
         <?php _e('All Invoices', 'elitedevs-invoice-generator'); ?>
     </h1>
-    <a href="<?php echo esc_url(home_url('/?page_id=' . get_option('elitedevs_invoice_form_page_id', ''))); ?>"
+    <a href="<?php echo esc_url(home_url('/?page_id=' . Settings_Helper::get('form_page_id', ''))); ?>"
         class="page-title-action">
         <?php _e('Create New Invoice', 'elitedevs-invoice-generator'); ?>
     </a>
@@ -56,9 +57,11 @@ if ($admin_notice) {
         <div class="stat-card"
             style="background: white; padding: 20px; border-left: 4px solid #f59e0b; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
             <div style="font-size: 14px; color: #6b7280; margin-bottom: 8px;">
-                <?php _e('Pending', 'elitedevs-invoice-generator'); ?></div>
+                <?php _e('Pending', 'elitedevs-invoice-generator'); ?>
+            </div>
             <div style="font-size: 32px; font-weight: 700; color: #1f2937;">
-                <?php echo number_format($stats['pending']); ?></div>
+                <?php echo number_format($stats['pending']); ?>
+            </div>
         </div>
         <div class="stat-card"
             style="background: white; padding: 20px; border-left: 4px solid #3b82f6; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
@@ -85,8 +88,8 @@ if ($admin_notice) {
             </div>
             <div style="font-size: 32px; font-weight: 700; color: #10b981;">
                 <?php
-                $currency_symbol = get_option('elitedevs_invoice_currency_symbol', '$');
-                $currency_position = get_option('elitedevs_invoice_currency_position', 'before');
+                $currency_symbol = Settings_Helper::get('currency_symbol', '$');
+                $currency_position = Settings_Helper::get('currency_position', 'before');
                 $formatted = number_format($stats['total_revenue'], 2);
                 echo $currency_position === 'before' ? $currency_symbol . $formatted : $formatted . $currency_symbol;
                 ?>
