@@ -1,0 +1,302 @@
+/* Admin Settings Page Styles */
+.elitedevs-invoice-settings {
+    max-width: 1200px;
+    margin: 20px 0;
+}
+
+.elitedevs-invoice-settings h1 {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #1d2327;
+}
+
+/* Tabs Navigation */
+.elitedevs-settings-tabs {
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    margin-top: 20px;
+}
+
+.nav-tab-wrapper {
+    border-bottom: 1px solid #c3c4c7;
+    margin: 0;
+    padding: 0;
+    background: #f6f7f7;
+    border-radius: 4px 4px 0 0;
+}
+
+.nav-tab {
+    float: left;
+    border: none;
+    padding: 12px 20px;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: #50575e;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.nav-tab:hover {
+    background: rgba(0, 0, 0, 0.03);
+    color: #2271b1;
+}
+
+.nav-tab-active {
+    color: #2271b1;
+    background: #fff;
+    border-bottom: 3px solid #2271b1;
+}
+
+/* Tab Content */
+.tab-content {
+    display: none;
+    padding: 30px;
+    animation: fadeIn 0.3s ease;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tab-content h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0 0 20px 0;
+    color: #1d2327;
+    border-bottom: 2px solid #f0f0f1;
+    padding-bottom: 10px;
+}
+
+/* Form Table */
+.form-table {
+    margin-top: 20px;
+}
+
+.form-table th {
+    width: 200px;
+    padding: 15px 10px 15px 0;
+    vertical-align: top;
+    font-weight: 600;
+}
+
+.form-table td {
+    padding: 15px 10px;
+}
+
+.form-table input[type="text"],
+.form-table input[type="email"],
+.form-table input[type="number"],
+.form-table textarea,
+.form-table select {
+    font-size: 14px;
+    padding: 8px 12px;
+    border: 1px solid #8c8f94;
+    border-radius: 4px;
+    transition: border-color 0.3s ease;
+}
+
+.form-table input[type="text"]:focus,
+.form-table input[type="email"]:focus,
+.form-table input[type="number"]:focus,
+.form-table textarea:focus,
+.form-table select:focus {
+    border-color: #2271b1;
+    outline: none;
+    box-shadow: 0 0 0 1px #2271b1;
+}
+
+.form-table .description {
+    margin-top: 5px;
+    font-size: 13px;
+    color: #646970;
+    font-style: italic;
+}
+
+/* Image Upload */
+.elitedevs-image-upload {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.elitedevs-image-preview {
+    margin-top: 15px;
+    width: 100%;
+}
+
+.elitedevs-image-preview img {
+    border: 2px solid #dcdcde;
+    border-radius: 4px;
+    padding: 5px;
+    background: #fff;
+}
+
+.elitedevs-upload-btn,
+.elitedevs-remove-btn {
+    margin: 0 5px 0 0 !important;
+}
+
+/* International Phone Input */
+.elitedevs-admin-phone-input {
+    width: 100% !important;
+}
+
+.iti {
+    display: block !important;
+    width: 100% !important;
+}
+
+.iti__flag-container {
+    z-index: 10;
+}
+
+.form-table input[type="tel"] {
+    font-size: 14px;
+    padding: 8px 12px;
+    border: 1px solid #8c8f94;
+    border-radius: 4px;
+    transition: border-color 0.3s ease;
+}
+
+.form-table input[type="tel"]:focus {
+    border-color: #2271b1;
+    outline: none;
+    box-shadow: 0 0 0 1px #2271b1;
+}
+
+
+/* Tax Fields Toggle */
+.tax-field {
+    transition: opacity 0.3s ease;
+}
+
+/* Submit Button */
+.submit {
+    padding: 20px 30px;
+    margin: 0;
+    background: #f6f7f7;
+    border-top: 1px solid #c3c4c7;
+    border-radius: 0 0 4px 4px;
+}
+
+.submit .button-primary {
+    background: #2271b1;
+    border-color: #2271b1;
+    color: #fff;
+    font-size: 14px;
+    padding: 8px 24px;
+    height: auto;
+    line-height: 1.5;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.submit .button-primary:hover {
+    background: #135e96;
+    border-color: #135e96;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(34, 113, 177, 0.3);
+}
+
+/* Help Page Styles */
+.elitedevs-invoice-help {
+    max-width: 900px;
+}
+
+.elitedevs-help-content {
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    padding: 30px;
+    margin-top: 20px;
+}
+
+.help-section {
+    margin-bottom: 40px;
+}
+
+.help-section:last-child {
+    margin-bottom: 0;
+}
+
+.help-section h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #1d2327;
+    border-bottom: 2px solid #2271b1;
+    padding-bottom: 10px;
+}
+
+.help-section ol,
+.help-section ul {
+    margin-left: 20px;
+    line-height: 1.8;
+}
+
+.help-section li {
+    margin-bottom: 10px;
+}
+
+.shortcode-box {
+    background: #f6f7f7;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    padding: 15px;
+    margin: 15px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.shortcode-box code {
+    font-size: 16px;
+    font-weight: 600;
+    color: #2271b1;
+    background: transparent;
+    padding: 0;
+}
+
+.copy-shortcode {
+    margin-left: 15px;
+}
+
+/* Responsive */
+@media (max-width: 782px) {
+    .nav-tab {
+        padding: 10px 15px;
+        font-size: 13px;
+    }
+
+    .tab-content {
+        padding: 20px;
+    }
+
+    .form-table th,
+    .form-table td {
+        display: block;
+        width: 100%;
+        padding: 10px 0;
+    }
+
+    .form-table th {
+        padding-bottom: 5px;
+    }
+}
